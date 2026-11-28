@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MerchantFamilyTest {
@@ -34,6 +35,25 @@ class MerchantFamilyTest {
                 .collect(Collectors.toCollection(() -> EnumSet.noneOf(Merchant.class)));
 
         assertEquals(EnumSet.allOf(Merchant.class), merchantsInFamilies);
+    }
+
+    @ParameterizedTest
+    @EnumSource(MerchantFamily.class)
+    @DisplayName("У каждого семейства должно быть название.")
+    void getDisplayName_shouldNotBeBlank(MerchantFamily family) {
+        assertFalse(family.getDisplayName().isBlank());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "TRON_EX,TronEx",
+            "PLATA,Plata",
+            "BASE_51,Base 51",
+            "CASH_OUT,Cash Out"
+    })
+    @DisplayName("Метод должен вернуть название семейства.")
+    void getDisplayName_shouldReturnName(MerchantFamily family, String expected) {
+        assertEquals(expected, family.getDisplayName());
     }
 
     @ParameterizedTest
