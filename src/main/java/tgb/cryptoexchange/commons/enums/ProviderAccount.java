@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @AllArgsConstructor
 @Getter
-public enum Merchant {
+public enum ProviderAccount {
     ALFA_TEAM("AlfaTeam"),
     ALFA_TEAM_WT("AlfaTeam WT"),
     ALFA_TEAM_QR("AlfaTeam QR"),
