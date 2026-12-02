@@ -23,9 +23,9 @@ public enum MerchantFamily {
     EXTASY_PAY(
             "ExtasyPay",
             Merchant.EXTASY_PAY,
-            Merchant.EXTASY_PAY_RECEIPT,
-            Merchant.EXTASY_PAY_RECEIPT_3,
-            Merchant.EXTASY_PAY_QR
+            Merchant.EXTASY_PAY_PDF,
+            Merchant.EXTASY_PAY_QR_NSPK,
+            Merchant.EXTASY_PAY_QR_VIET
     ),
     PAY_LEE("PayLee", Merchant.PAY_LEE, Merchant.PAY_LEE_QR),
     PAYSCROW(
